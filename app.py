@@ -7,7 +7,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 DB_PATH = BASE / 'spendsense.db'
-app = Flask(__name__)
+app = Flask(__name__,templateb_folder='.',static_folder='.')
 app.secret_key = os.environ.get('FLASK_SECRET_KEY') or 'dev-only-change-this-secret-before-deployment'
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax')
 
