@@ -1,28 +1,67 @@
-# SpendSense AI – Multi-User (Email & Password)
+ # 💸 SpendSense AI — Smart Money Studio
 
-A Flask + SQLite smart expense tracker with separate private accounts.
+**SpendSense AI** is a modern, intelligent personal finance and expense tracking web application built with **Python (Flask)** and **SQLite**. It helps users manage their income, expenses, budgets, and savings goals with AI-driven financial insights, voice input, and multi-language support.
 
-## Features
-- Email and password registration/login (passwords are securely hashed)
-- Separate transactions, budgets, custom categories and savings goals for each user
-- Login-protected dashboard and API endpoints
-- Logout
-- Responsive dashboard, charts, CSV export, language options, voice input and scheme information
+🌐 **Live Demo:** [https://ai-expense-tracker-psx2.onrender.com](https://ai-expense-tracker-psx2.onrender.com)
 
-## Run on Windows
-1. Install Python 3.11 or newer and ensure the `py` command works.
-2. Extract this ZIP.
-3. Double-click `run.bat`.
-4. Open `http://127.0.0.1:5000` in Chrome.
-5. Create an account with your name, email and a password (at least 8 characters).
+---
 
-Keep the command window open while using the website. To stop the server, press `Ctrl+C` in that window.
+## ✨ Key Features
 
-## Fresh database
-The previous single-user records were intentionally removed when multi-user authentication was added. A fresh database is created automatically. Each new account receives its own data space.
+* **📊 Interactive Financial Dashboard:** Real-time overview of total income, expenses, available balance, savings rate, and 6-month cash flow trends.
+* **🤖 AI Insights & Smart Tips:** Automated analysis of spending patterns to help users build healthy money habits.
+* **🎙️ Voice-Enabled Expense Entry:** Add transactions hands-free using built-in browser speech recognition.
+* **🎯 Budgets & Savings Goals:** Set monthly spending limits by category and track progress toward financial goals.
+* **🌐 Multi-Language Support:** Seamless switching between **English**, **Hindi (हिन्दी)**, and **Marathi (मराठी)** with dynamic time-based greetings.
+* **🏛️ Government Savings Schemes:** Quick access to official Indian government savings and financial welfare portals.
+* **🔐 Secure User Authentication:** Dedicated user registration and login system to keep personal financial records private.
 
-## Deployment notes
-Set a strong `FLASK_SECRET_KEY` environment variable in production. Use HTTPS. For persistent hosted data, configure durable storage or migrate SQLite to a managed database; ephemeral hosting storage may be reset during redeploys. Do not expose this demo publicly without reviewing production security and database persistence.
+---
 
-## Google Login
-Google Login is intentionally not included. This version uses Email + Password only; no Google OAuth credentials are needed.
+## 🛠️ Tech Stack
+
+* **Backend:** Python, Flask
+* **Database:** SQLite
+* **Frontend:** HTML5, CSS3, Vanilla JavaScript, Chart.js
+* **Deployment:** GitHub & Render Cloud
+
+---
+
+## 🚀 How to Run Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd AI-Expense-Tracker
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Run the application:**
+   ```bash
+   python app.py
+   ```
+
+4. **Open in browser:**
+   Visit `http://127.0.0.1:5000` in your web browser.
+
+---
+
+## 📂 Project Structure
+
+```text
+AI-Expense-Tracker/
+├── app.py              # Main Flask backend & API routes
+├── index.html          # Main dashboard & analytics UI
+├── auth.html           # Login & registration interface
+├── requirements.txt    # Python dependencies
+└── README.md           # Project documentation
+```
+
+---
+
+## 📝 Note on Live Demo
+The live application is hosted on Render's free tier. If the app has been inactive for 15 minutes, the initial load may take **30–50 seconds** while the server wakes up.
