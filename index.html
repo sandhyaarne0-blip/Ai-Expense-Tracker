@@ -39,4 +39,49 @@ function renderTips(){let host=$('#tips');if(!host)return;let inc=+summary.incom
 // Browser speech recognition: fills the description and detects a spoken number for amount.
 function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#voiceStatus').textContent=t('voiceNotSupported');toast(t('voiceNotSupported'));return}const rec=new SR();rec.lang=lang==='mr'?'mr-IN':lang==='hi'?'hi-IN':'en-IN';rec.interimResults=false;rec.maxAlternatives=1;$('#voiceStatus').textContent=t('voiceListening');rec.onresult=e=>{let phrase=e.results[0][0].transcript;$('#txnTitle').value=phrase;let match=phrase.match(/(?:₹|rs\.?|rupees?|रुपये|रुपया|रुपये)?\s*(\d+(?:[.,]\d{1,2})?)/i);if(match)$('#txnForm [name=amount]').value=match[1].replace(',','.');$('#voiceStatus').textContent=t('voiceFill')};rec.onerror=e=>{$('#voiceStatus').textContent=e.error==='not-allowed'?t('voiceDenied'):t('voiceNotSupported')};rec.start()}$('#voiceBtn').onclick=startVoice;$('#voiceTest').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;toast(SR?t('voiceTestOk'):t('voiceTestNo'))};
 $('#txnKind').onchange=()=>{if($('#txnKind').value==='income')$('#txnCategory').value='Salary'};$('#txnForm [name=kind]').addEventListener('change',()=>{if($('#txnKind').value==='income')$('#txnCategory').value='Salary'});$('#txnMonth').value=monthNow();applyLang();loadAll();
+(function() {
+  function setTimeGreeting() {
+    const h = new Date().getHours();
+
+    const slot = (h >= 5 && h < 12) ? 'morning' :
+                 (h >= 12 && h < 17) ? 'afternoon' :
+                 (h >= 17 && h < 21) ? 'evening' : 'night';
+
+    const msgs = {
+      en: {
+        morning: 'Good morning ☀️',
+        afternoon: 'Good afternoon 🌤️',
+        evening: 'Good evening 👋',
+        night: 'Good night 🌙'
+      },
+      hi: {
+        morning: 'शुभ प्रभात ☀️',
+        afternoon: 'नमस्कार 🌤️',
+        evening: 'शुभ संध्या 👋',
+        night: 'शुभ रात्रि 🌙'
+      },
+      mr: {
+        morning: 'शुभ सकाळ ☀️',
+        afternoon: 'शुभ दुपार 🌤️',
+        evening: 'शुभ संध्याकाळ 👋',
+        night: 'शुभ रात्री 🌙'
+      }
+    };
+
+    const l = (typeof lang !== 'undefined' && msgs[lang])
+      ? lang : 'en';
+
+    const el = document.getElementById('greeting');
+
+    if (el) el.textContent = msgs[l][slot];
+  }
+
+  setTimeGreeting();
+
+  const langSel = document.querySelector('select');
+
+  if (langSel) {
+    langSel.addEventListener('change', setTimeGreeting);
+  }
+})();
 </script></body></html>
